@@ -26,7 +26,7 @@ target_include_directories(gsground_core PUBLIC core/include)
 find_package(Threads REQUIRED)
 target_link_libraries(gsground_core PUBLIC Threads::Threads)
 if(MSVC)
-  target_compile_options(gsground_core PRIVATE /W3 /O2 /fp:precise /utf-8)
+  target_compile_options(gsground_core PRIVATE /W3 $<$<NOT:$<CONFIG:Debug>>:/O2> /fp:precise /utf-8)
   target_compile_definitions(gsground_core PRIVATE _CRT_SECURE_NO_WARNINGS NOMINMAX _USE_MATH_DEFINES)
   # 3ds Max plugins use the dynamic release CRT
   set_property(TARGET gsground_core PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
