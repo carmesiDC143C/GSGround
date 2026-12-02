@@ -1,0 +1,36 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "vs2026",
+      "displayName": "Visual Studio 2026, x64",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "vs2026-msvc1438",
+      "displayName": "Visual Studio 2026, x64, MSVC 14.38 (same compiler as 3ds Max 2027)",
+      "inherits": "vs2026",
+      "toolset": { "value": "v143,version=14.38", "strategy": "set" }
+    },
+    {
+      "name": "linux-core",
+      "displayName": "Linux / no 3ds Max: core, tests and CLI only",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build-linux",
+      "cacheVariables": { "GSG_BUILD_PLUGIN": "OFF", "CMAKE_BUILD_TYPE": "Release" },
+      "condition": { "type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug",   "configurePreset": "vs2026", "configuration": "Debug" },
+    { "name": "release", "configurePreset": "vs2026", "configuration": "Release" },
+    { "name": "linux",   "configurePreset": "linux-core" }
+  ],
+  "testPresets": [
+    { "name": "release", "configurePreset": "vs2026", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "linux",   "configurePreset": "linux-core", "output": { "outputOnFailure": true } }
+  ]
+}

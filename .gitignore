@@ -1,0 +1,30 @@
+# CMake build trees
+build/
+build-*/
+out/
+CMakeUserPresets.json
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.aps
+
+# Binaries
+*.dlo
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.obj
+
+# Python
+__pycache__/
+*.pyc
+
+# Test captures (keep large PLYs out of git)
+*.ply

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autodesk application package manifest. CMake fills in the version and copies it next to
+     Contents/GSGround.dlo in %APPDATA%\Autodesk\ApplicationPlugins\GSGround.bundle\ -->
+<ApplicationPackage
+    SchemaVersion="1.0"
+    AutodeskProduct="3ds Max"
+    ProductType="Application"
+    Name="GS Ground"
+    Description="Ground-only mesh from Gaussian splat captures"
+    AppVersion="1.0.0"
+    ProductCode="{6B3E0C51-0E7A-4F1E-9C2A-2D9B5E8C7A14}"
+    UpgradeCode="{F0C2A9D3-5B71-4A8E-B6D4-91E3C7F25A60}">
+  <CompanyDetails Name="" />
+  <Components Description="plugins parts">
+    <RuntimeRequirements OS="Win64" Platform="3ds Max" SeriesMin="@GSG_MAX_VERSION@" SeriesMax="@GSG_MAX_VERSION@" />
+    <ComponentEntry ModuleName="./Contents/GSGround.dlo" />
+  </Components>
+</ApplicationPackage>
